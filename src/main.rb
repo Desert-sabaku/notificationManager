@@ -7,5 +7,9 @@ class SlackSender
 end
 
 class NotificationManager
-  def notice(sender, message) = sender.send(message)
+  def initialize(sender)
+    @sender = sender
+  end
+
+  def notice(message) = @sender.send(message)
 end

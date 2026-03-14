@@ -7,9 +7,9 @@ class NotificationManagerTest < Minitest::Test
     sending = Minitest::Mock.new
     sending.expect(:send, nil, ['Hello'])
 
-    manager = NotificationManager.new
+    manager = NotificationManager.new(sending)
 
-    manager.notice(sending, 'Hello')
+    manager.notice('Hello')
 
     sending.verify
   end
